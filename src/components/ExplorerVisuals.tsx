@@ -208,7 +208,7 @@ export const AlgebraBalanceLab: React.FC<AlgebraScaleProps> = ({
             return (
               <g key={`left-b-${idx}`} transform={`translate(${bx}, ${by})`}>
                 <rect width="32" height="24" rx="4" fill="#B45309" stroke="#78350F" strokeWidth="1.4" />
-                <text x="16" y="16" textAnchor="middle" fill="#FFFFFF" fontSize="10" fontWeight="bold" fontFamily="Cambria, Caladea, Georgia, serif">
+                <text x="16" y="16" textAnchor="middle" fill="#FFFFFF" fontSize="12" fontWeight="bold" fontFamily="Cambria, Caladea, Georgia, serif">
                   {x}
                 </text>
               </g>
@@ -217,7 +217,7 @@ export const AlgebraBalanceLab: React.FC<AlgebraScaleProps> = ({
           {c > 0 && (
             <g transform="translate(-142, 48)">
               <circle cx="14" cy="12" r="13" fill="#0369A1" stroke="#0C4A6E" strokeWidth="1.4" />
-              <text x="14" y="16" textAnchor="middle" fill="#FFFFFF" fontSize="9.5" fontWeight="bold" fontFamily="Cambria, Caladea, Georgia, serif">
+              <text x="14" y="16" textAnchor="middle" fill="#FFFFFF" fontSize="11" fontWeight="bold" fontFamily="Cambria, Caladea, Georgia, serif">
                 +{mode === 'load' ? c : `${a}×${c}`}
               </text>
             </g>
@@ -248,7 +248,7 @@ export const AlgebraBalanceLab: React.FC<AlgebraScaleProps> = ({
                 return (
                   <g key={`right-b-${idx}`} transform={`translate(${bx}, ${by})`}>
                     <rect width="32" height="24" rx="4" fill="#15803D" stroke="#14532D" strokeWidth="1.4" />
-                    <text x="16" y="16" textAnchor="middle" fill="#FFFFFF" fontSize="10" fontWeight="bold" fontFamily="Cambria, Caladea, Georgia, serif">
+                    <text x="16" y="16" textAnchor="middle" fill="#FFFFFF" fontSize="12" fontWeight="bold" fontFamily="Cambria, Caladea, Georgia, serif">
                       {x}
                     </text>
                   </g>
@@ -257,7 +257,7 @@ export const AlgebraBalanceLab: React.FC<AlgebraScaleProps> = ({
               {c > 0 && (
                 <g transform="translate(186, 48)">
                   <circle cx="14" cy="12" r="13" fill="#0369A1" stroke="#0C4A6E" strokeWidth="1.4" />
-                  <text x="14" y="16" textAnchor="middle" fill="#FFFFFF" fontSize="9.5" fontWeight="bold" fontFamily="Cambria, Caladea, Georgia, serif">
+                  <text x="14" y="16" textAnchor="middle" fill="#FFFFFF" fontSize="11" fontWeight="bold" fontFamily="Cambria, Caladea, Georgia, serif">
                     +{equivVariant === 'correct' ? a * c : c}
                   </text>
                 </g>
@@ -267,10 +267,10 @@ export const AlgebraBalanceLab: React.FC<AlgebraScaleProps> = ({
         </g>
 
         {/* Ringkasan angka di bagian bawah SVG */}
-        <text x="115" y="212" textAnchor="middle" fill="#14241B" fontSize="12" fontWeight="bold" fontFamily="Cambria, Caladea, Georgia, serif">
+        <text x="115" y="212" textAnchor="middle" fill="#14241B" fontSize="14.5" fontWeight="bold" fontFamily="Cambria, Caladea, Georgia, serif">
           {mode === 'load' ? `${a}x + ${c} = ${leftVal} kg` : `${a}(x + ${c}) = ${leftVal} kg`}
         </text>
-        <text x="445" y="212" textAnchor="middle" fill="#14241B" fontSize="12" fontWeight="bold" fontFamily="Cambria, Caladea, Georgia, serif">
+        <text x="445" y="212" textAnchor="middle" fill="#14241B" fontSize="14.5" fontWeight="bold" fontFamily="Cambria, Caladea, Georgia, serif">
           {mode === 'load'
             ? `Batas = ${rightVal} kg`
             : `${a}x + ${equivVariant === 'correct' ? a * c : c} = ${rightVal} kg`}

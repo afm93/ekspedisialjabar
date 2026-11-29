@@ -437,7 +437,7 @@ export default function App() {
     <div className="min-h-screen flex flex-col bg-[#F5F7F5] text-[#14241B]">
       {/* TOP BAR CONTRACT: 3 zona — Brand wordmark, nav links (Beranda, Konsep, dll), 1 primary CTA */}
       <header className="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-[#D4DDD6]">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-8">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-8">
           <a
             href="#beranda"
             onClick={(e) => {
@@ -572,7 +572,7 @@ export default function App() {
       {/* WORKSPACE UTILITY & STEPPER BAR (tampil saat di mode Ekspedisi) */}
       {viewMode === 'ekspedisi' && (
       <div id="top" className="bg-[#EDF2EE] border-b border-[#D4DDD6]">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-3 space-y-3">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-3 space-y-3">
           {/* Baris 1: Identitas singkat & kontrol aksesibilitas */}
           <div className="flex flex-wrap items-center justify-between gap-3 text-xs text-[#3F5347]">
             <div className="flex flex-wrap items-center gap-2">
@@ -694,7 +694,7 @@ export default function App() {
       )}
 
       {/* KONTEN UTAMA */}
-      <main ref={mainContainerRef} className="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
+      <main ref={mainContainerRef} className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
         {viewMode === 'beranda' && (
           <HomeView
             onStartExpedition={() => enterExpedition()}

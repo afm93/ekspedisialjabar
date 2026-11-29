@@ -66,7 +66,7 @@ export const LinearChartCanvas = forwardRef<LinearChartHandle, LinearChartProps>
         ctx.stroke();
 
         ctx.fillStyle = '#4B6153';
-        ctx.font = '11px Cambria, Caladea, Georgia, serif';
+        ctx.font = '13px Cambria, Caladea, Georgia, serif';
         ctx.textAlign = 'right';
         ctx.fillText(`${yTick}`, padLeft - 8, py + 4);
       }
@@ -79,7 +79,7 @@ export const LinearChartCanvas = forwardRef<LinearChartHandle, LinearChartProps>
         ctx.stroke();
 
         ctx.fillStyle = '#4B6153';
-        ctx.font = '11px Cambria, Caladea, Georgia, serif';
+        ctx.font = '13px Cambria, Caladea, Georgia, serif';
         ctx.textAlign = 'center';
         ctx.fillText(`${xTick}`, px, padTop + plotH + 18);
       }
@@ -97,7 +97,7 @@ export const LinearChartCanvas = forwardRef<LinearChartHandle, LinearChartProps>
       ctx.restore();
 
       ctx.fillStyle = '#B45309';
-      ctx.font = '600 11px Cambria, Caladea, Georgia, serif';
+      ctx.font = '600 13px Cambria, Caladea, Georgia, serif';
       ctx.textAlign = 'left';
       ctx.fillText(`Batas Aman (${maxSafeLoadKg} kg)`, padLeft + 8, safePy - 6);
 
@@ -128,7 +128,7 @@ export const LinearChartCanvas = forwardRef<LinearChartHandle, LinearChartProps>
 
       // Label sumbu
       ctx.fillStyle = '#14241B';
-      ctx.font = '600 12px Cambria, Caladea, Georgia, serif';
+      ctx.font = 'bold 14px Cambria, Caladea, Georgia, serif';
       ctx.textAlign = 'center';
       ctx.fillText('Berat per Keranjang x (kg)', padLeft + plotW / 2, height - 10);
 
@@ -154,35 +154,35 @@ export const LinearChartCanvas = forwardRef<LinearChartHandle, LinearChartProps>
         ctx.stroke();
 
         ctx.fillStyle = '#0C4A6E';
-        ctx.font = 'bold 10.5px Cambria, Caladea, Georgia, serif';
+        ctx.font = 'bold 12px Cambria, Caladea, Georgia, serif';
         ctx.textAlign = 'left';
         ctx.fillText(`#${index + 1} (${rec.x}, ${rec.total})`, px + 8, py - 5);
       });
 
       // Legenda ringkas di kanan atas
       ctx.fillStyle = '#F5F7F5';
-      ctx.fillRect(width - 210, padTop + 4, 182, 42);
+      ctx.fillRect(width - 230, padTop + 4, 202, 46);
       ctx.strokeStyle = '#D4DDD6';
       ctx.lineWidth = 1;
-      ctx.strokeRect(width - 210, padTop + 4, 182, 42);
+      ctx.strokeRect(width - 230, padTop + 4, 202, 46);
 
       ctx.strokeStyle = '#15803D';
       ctx.lineWidth = 2.5;
       ctx.beginPath();
-      ctx.moveTo(width - 200, padTop + 17);
-      ctx.lineTo(width - 178, padTop + 17);
+      ctx.moveTo(width - 220, padTop + 18);
+      ctx.lineTo(width - 196, padTop + 18);
       ctx.stroke();
       ctx.fillStyle = '#14241B';
-      ctx.font = '11px Cambria, Caladea, Georgia, serif';
+      ctx.font = '12.5px Cambria, Caladea, Georgia, serif';
       ctx.textAlign = 'left';
-      ctx.fillText(`Model T = ${activeA}x + ${activeC}`, width - 172, padTop + 21);
+      ctx.fillText(`Model T = ${activeA}x + ${activeC}`, width - 190, padTop + 22);
 
       ctx.fillStyle = '#0369A1';
       ctx.beginPath();
-      ctx.arc(width - 189, padTop + 34, 4.5, 0, Math.PI * 2);
+      ctx.arc(width - 208, padTop + 36, 4.5, 0, Math.PI * 2);
       ctx.fill();
       ctx.fillStyle = '#14241B';
-      ctx.fillText('Data Simulasi Siswa', width - 172, padTop + 38);
+      ctx.fillText('Data Simulasi Siswa', width - 190, padTop + 40);
     }, [records, activeA, activeC, maxSafeLoadKg]);
 
     return (

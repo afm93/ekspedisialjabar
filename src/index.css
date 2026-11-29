@@ -1,5 +1,12 @@
 @import "tailwindcss";
 
+@theme {
+  --text-xs: 0.85rem;
+  --text-xs--line-height: 1.45;
+  --text-sm: 0.96rem;
+  --text-sm--line-height: 1.55;
+}
+
 @layer base {
   :root {
     --font-display: 'Cambria', 'Caladea', Georgia, 'Times New Roman', serif;
@@ -10,10 +17,22 @@
 
   html {
     font-family: var(--font-sans);
-    font-size: calc(16px * var(--app-font-scale));
+    font-size: calc(17px * var(--app-font-scale));
     background-color: #f5f7f5;
     color: #14241b;
     scroll-behavior: smooth;
+  }
+
+  @media (min-width: 768px) {
+    html {
+      font-size: calc(18px * var(--app-font-scale));
+    }
+  }
+
+  @media (min-width: 1440px) {
+    html {
+      font-size: calc(19.5px * var(--app-font-scale));
+    }
   }
 
   body, button, input, textarea, select {
@@ -25,6 +44,7 @@
     min-height: 100vh;
     background-color: #f5f7f5;
     color: #14241b;
+    line-height: 1.6;
     -webkit-font-smoothing: antialiased;
   }
 

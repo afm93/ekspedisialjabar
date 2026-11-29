@@ -28,9 +28,17 @@
 
     html {
       font-family: 'Cambria', Georgia, 'Times New Roman', serif;
-      font-size: calc(16px * var(--font-scale));
+      font-size: calc(17px * var(--font-scale));
       background: var(--bg);
       color: var(--text);
+    }
+
+    @media (min-width: 768px) {
+      html { font-size: calc(18px * var(--font-scale)); }
+    }
+
+    @media (min-width: 1440px) {
+      html { font-size: calc(19.5px * var(--font-scale)); }
     }
 
     body {
