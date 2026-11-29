@@ -1,0 +1,1088 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ekspedisi Aljabar Lereng Argopuro — SMP Negeri 2 Panti</title>
+  <!-- Library ekspor PDF dari cdnjs.cloudflare.com dengan versi tetap -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <style>
+    :root {
+      --bg: #f5f7f5;
+      --surface: #ffffff;
+      --surface-soft: #edf2ee;
+      --border: #d4ddd6;
+      --border-strong: #b8c7bd;
+      --text: #14241b;
+      --text-muted: #4b6153;
+      --primary: #166534;
+      --primary-hover: #14532d;
+      --accent-amber: #b45309;
+      --accent-blue: #0369a1;
+      --danger: #b91c1c;
+      --font-scale: 1;
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      font-family: 'Cambria', Georgia, 'Times New Roman', serif;
+      font-size: calc(16px * var(--font-scale));
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.55;
+    }
+
+    .font-math {
+      font-family: 'Cambria', Georgia, 'Times New Roman', serif;
+      font-variant-numeric: tabular-nums;
+    }
+
+    button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible {
+      outline: 3px solid var(--primary);
+      outline-offset: 2px;
+    }
+
+    /* Top Bar 3 Zona */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(255, 255, 255, 0.96);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 16px;
+      width: 100%;
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 12px 16px;
+    }
+
+    .brand {
+      font-weight: 700;
+      font-size: 1.125rem;
+      color: #143628;
+      text-decoration: none;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .nav-links {
+      display: none;
+      align-items: center;
+      gap: 20px;
+    }
+
+    @media (min-width: 768px) {
+      .nav-links { display: flex; }
+    }
+
+    .nav-link {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      padding: 4px 2px;
+    }
+
+    .nav-link:hover { color: var(--text); text-decoration: underline; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover { background: var(--primary-hover); }
+
+    .btn-danger {
+      color: var(--danger);
+      border-color: #fca5a5;
+    }
+
+    .btn-sm {
+      min-height: 36px;
+      padding: 6px 12px;
+      font-size: 0.78rem;
+    }
+
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    /* Toolbar & Stepper */
+    .toolbar {
+      background: var(--surface-soft);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 0;
+    }
+
+    .toolbar-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .stepper {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+
+    .step-btn {
+      min-height: 38px;
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.78rem;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .step-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .step-btn.done {
+      border-color: #86efac;
+      color: var(--primary);
+      background: #ecfdf5;
+    }
+
+    main {
+      flex: 1;
+      padding: 20px 16px 32px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+
+    .mascot-box {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 900px) {
+      .grid-2 { grid-template-columns: 7fr 5fr; }
+      .grid-half { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+      .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; }
+    }
+
+    label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+
+    input[type="text"], input[type="number"], select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      font-family: inherit;
+      font-size: 0.9rem;
+      color: var(--text);
+      background: #ffffff;
+    }
+
+    .alert-error {
+      background: #fef2f2;
+      border: 1px solid #fca5a5;
+      color: #991b1b;
+      padding: 12px 16px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+
+    .soft-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--surface-soft);
+    }
+
+    th {
+      background: var(--bg);
+      color: #143628;
+      font-weight: 700;
+    }
+
+    .nav-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.5);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-box {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      max-width: 560px;
+      width: 100%;
+      max-height: 85vh;
+      overflow-y: auto;
+      padding: 20px;
+    }
+
+    footer {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 14px 16px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { transition: none !important; animation: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container topbar-inner">
+      <a href="#top" class="brand" id="brandLink">Ekspedisi Aljabar</a>
+      <nav class="nav-links" aria-label="Navigasi utama">
+        <button type="button" class="nav-link" onclick="openModal('mapModal')">Peta Misi</button>
+        <button type="button" class="nav-link" onclick="jumpToStep(3)">Lab Maya</button>
+        <button type="button" class="nav-link" onclick="openModal('refsModal')">Fakta Sains</button>
+        <button type="button" class="nav-link" onclick="openModal('guideModal')">Panduan Guru</button>
+      </nav>
+      <button type="button" class="btn btn-primary btn-sm" onclick="handleHeaderPdf()">Unduh PDF</button>
+    </div>
+  </header>
+
+  <div class="toolbar" id="top">
+    <div class="container">
+      <div class="toolbar-row">
+        <div id="metaInfoLine"></div>
+        <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+          <button type="button" class="btn btn-sm" onclick="setFontScale(1)">A</button>
+          <button type="button" class="btn btn-sm" onclick="setFontScale(1.12)">A+</button>
+          <button type="button" class="btn btn-sm" onclick="setFontScale(1.24)">A++</button>
+          <button type="button" class="btn btn-sm" id="muteBtn" onclick="toggleMute()">Suara Aktif</button>
+          <button type="button" class="btn btn-sm btn-danger" onclick="openModal('resetModal')">Mulai Ulang</button>
+        </div>
+      </div>
+      <div class="stepper" id="stepperContainer" role="tablist" aria-label="Tahapan Misi"></div>
+    </div>
+  </div>
+
+  <main class="container" id="mainRoot">
+    <!-- Banner Maskot -->
+    <section class="card mascot-box">
+      <svg viewBox="0 0 120 120" width="64" height="64" aria-label="Maskot Raka si Penjelajah">
+        <circle cx="60" cy="60" r="56" fill="#E6EFE8" stroke="#166534" stroke-width="2.5" />
+        <path d="M16 86 L42 54 L60 72 L82 48 L104 86 Z" fill="#C7DEC9" />
+        <path d="M30 106 C32 84, 88 84, 90 106 Z" fill="#166534" />
+        <circle cx="76" cy="96" r="5" fill="#D97706" stroke="#FFFFFF" stroke-width="1.5" />
+        <circle cx="60" cy="57" r="21" fill="#F2C6A0" stroke="#784B2A" stroke-width="1.5" />
+        <ellipse cx="60" cy="40" rx="31" ry="6.5" fill="#8C5A32" stroke="#5C3A1E" stroke-width="1.5" />
+        <path d="M40 39 C41 23, 79 23, 80 39 Z" fill="#A46B3E" stroke="#5C3A1E" stroke-width="1.5" />
+        <circle cx="52" cy="56" r="2.6" fill="#1F2937" />
+        <circle cx="68" cy="56" r="2.6" fill="#1F2937" />
+        <path d="M51 64 Q60 71 69 64" fill="none" stroke="#78350F" stroke-width="2.4" stroke-linecap="round" />
+      </svg>
+      <div style="flex:1; min-width:220px;">
+        <div id="missionKicker" style="font-size:0.78rem; color:var(--text-muted); font-weight:600;"></div>
+        <h1 id="missionTitle" style="margin:2px 0 4px; font-size:1.35rem; color:#143628;"></h1>
+        <p id="missionTip" style="margin:0; font-size:0.9rem; color:var(--text-muted);"></p>
+      </div>
+    </section>
+
+    <div id="validationAlert" class="alert-error" style="display:none;" role="alert"></div>
+    <div id="stageContent"></div>
+
+    <div class="nav-footer">
+      <button type="button" class="btn" id="prevBtn" onclick="prevStep()">Sebelumnya</button>
+      <button type="button" class="btn btn-primary" id="nextBtn" onclick="nextStep()">Simpan &amp; Lanjut Misi</button>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container" style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px;">
+      <span id="footerSchool"></span>
+      <span>Media Pembelajaran Mandiri · Tanpa Backend · Simpan Otomatis</span>
+    </div>
+  </footer>
+
+  <!-- Modal Reset -->
+  <div class="modal-backdrop" id="resetModal" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <h2 style="margin-top:0;">Mulai Ulang Ekspedisi?</h2>
+      <p style="font-size:0.9rem; color:var(--text-muted);">Semua jawaban dan tabel data simulasi di perangkat ini akan dihapus.</p>
+      <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:16px;">
+        <button type="button" class="btn" onclick="closeModal('resetModal')">Batal</button>
+        <button type="button" class="btn btn-danger" onclick="confirmReset()">Ya, Hapus &amp; Mulai Ulang</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Peta Misi -->
+  <div class="modal-backdrop" id="mapModal" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h2 style="margin:0;">Peta Perjalanan Misi</h2>
+        <button type="button" class="btn btn-sm" onclick="closeModal('mapModal')">Tutup</button>
+      </div>
+      <div id="mapList" style="margin-top:12px; display:flex; flex-direction:column; gap:8px;"></div>
+    </div>
+  </div>
+
+  <!-- Modal Fakta Sains -->
+  <div class="modal-backdrop" id="refsModal" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h2 style="margin:0;">Fakta Sains &amp; Sumber Rujukan</h2>
+        <button type="button" class="btn btn-sm" onclick="closeModal('refsModal')">Tutup</button>
+      </div>
+      <p style="font-size:0.88rem; color:var(--text-muted);">Model matematis simulasi: <span class="font-math">T = a·x + c</span> dalam satuan konsisten kilogram (kg).</p>
+      <ul id="refsList" style="font-size:0.84rem; color:var(--text-muted); padding-left:18px;"></ul>
+    </div>
+  </div>
+
+  <!-- Modal Panduan Guru -->
+  <div class="modal-backdrop" id="guideModal" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h2 style="margin:0;">Panduan Singkat Guru</h2>
+        <button type="button" class="btn btn-sm" onclick="closeModal('guideModal')">Tutup</button>
+      </div>
+      <ol style="font-size:0.86rem; color:var(--text-muted); padding-left:18px; line-height:1.6;">
+        <li>Buka file <span class="font-math">.html</span> ini dengan Notepad/VS Code lalu ubah objek <span class="font-math">CONFIG</span> di bagian atas skrip untuk mengganti nama sekolah, soal, atau rentang slider.</li>
+        <li>Bagikan file tunggal ini ke siswa melalui WhatsApp Group, Google Classroom, atau komputer lab.</li>
+        <li>Di Pos Akhir (Tahap 8), siswa menekan <strong>Unduh LKPD PDF</strong> untuk menghasilkan berkas rekap siap kumpul.</li>
+      </ol>
+    </div>
+  </div>
+
+  <script>
+    /* =========================================================================
+       OBJEK KONFIGURASI TERPUSAT (MUDAH DIEDIT GURU)
+       ========================================================================= */
+    const CONFIG = {
+      schoolName: 'SMP Negeri 2 Panti',
+      subject: 'Matematika',
+      gradePhase: 'SMP / Kelas 7 / Fase D',
+      topic: 'Bentuk Aljabar',
+      duration: '25 JP (± 40 menit)',
+      mascotName: 'Raka',
+      classes: ['VII A', 'VII B', 'VII C', 'VII D', 'VII E'],
+      learningObjectives: [
+        '1. Memahami Konsep dan Unsur Bentuk Aljabar (variabel, koefisien, konstanta, suku, dan suku sejenis).',
+        '2. Melakukan Operasi Penjumlahan, Pengurangan, dan Perkalian Sifat Distributif untuk Bentuk Ekuivalen.',
+        '3. Memodelkan dan Menyelesaikan Masalah Kontekstual menggunakan Bentuk Aljabar.'
+      ],
+      simulation: {
+        xMin: 2, xMax: 15, xDefault: 6,
+        aMin: 1, aMax: 6, aDefault: 2,
+        cMin: 0, cMax: 10, cDefault: 4,
+        maxSafeLoadKg: 60,
+        assumptions: [
+          'Berat setiap keranjang penuh diasumsikan seragam sebesar x kg.',
+          'Berat wadah keranjang kosong (tara) diabaikan agar hubungan tetap linear: T = a·x + c.',
+          'Kapasitas tiap keranjang dibatasi realistis pada rentang 2 kg hingga 15 kg.'
+        ]
+      },
+      missions: [
+        { id: 0, shortTitle: 'Pos Awal', title: 'Pos Awal: Identitas Penjelajah', tp: 'Persiapan', badge: 'Penjelajah Siaga', tip: 'Isi identitasmu dulu sebelum menapaki jalur kebun kopi di lereng Panti.' },
+        { id: 1, shortTitle: 'Masalah', title: 'Misi 1: Teka-Teki Panen di Pasar Panti', tp: 'TP 1 & TP 3', badge: 'Pengamat Cermat', tip: 'Pikirkan mengapa berat keranjang tertutup tidak boleh langsung dijumlahkan dengan biji lepas.' },
+        { id: 2, shortTitle: 'Konsep', title: 'Misi 2: Unsur & Sifat Distributif Aljabar', tp: 'TP 1 & TP 2', badge: 'Ahli Unsur Aljabar', tip: 'Pelajari 4 unsur aljabar lalu pilah pasangan suku sejenis dan tak sejenis.' },
+        { id: 3, shortTitle: 'Lab Maya', title: 'Misi 3: Lab Maya Timbangan & Ekuivalensi', tp: 'TP 1 & TP 2', badge: 'Peneliti Lab Maya', tip: 'Ubah variabel x, a, dan c. Rekam minimal 3 data simulasi ke tabel!' },
+        { id: 4, shortTitle: 'Olah Data', title: 'Misi 4: Grafik Linear Muatan Lereng', tp: 'TP 2 & TP 3', badge: 'Analis Grafik', tip: 'Amati titik rekamanmu di grafik dan hitung skenario substitusi baru.' },
+        { id: 5, shortTitle: 'Solusi', title: 'Misi 5: Rancang Paket Angkut Jalur Terjal', tp: 'TP 3', badge: 'Arsitek Solusi', tip: 'Susun model aljabar sederhana untuk muatan Pak Slamet agar aman di bawah 60 kg.' },
+        { id: 6, shortTitle: 'Simpulkan', title: 'Misi 6: Simpulkan & Refleksi', tp: 'TP 1, 2, 3', badge: 'Penjelajah Bijak', tip: 'Bandingkan dugaan awalmu dengan temuan Lab Maya dan tuliskan refleksi diri.' },
+        { id: 7, shortTitle: 'Evaluasi', title: 'Misi 7: Evaluasi Akhir Aljabar', tp: 'Evaluasi', badge: 'Penakluk Aljabar', tip: 'Kerjakan 5 soal evaluasi dan klik Periksa Jawaban untuk melihat pembahasan.' },
+        { id: 8, shortTitle: 'Rekap PDF', title: 'Pos Akhir: Rekap Lencana & Unduh PDF', tp: 'Dokumentasi', badge: 'Duta Aljabar Panti', tip: 'Selamat! Unduh LKPD PDF lengkap berisi seluruh catatan dan grafikmu.' }
+      ],
+      matchingItems: [
+        { id: 'm1', prompt: '5x dan -2x', ans: 'sejenis', exp: 'Sama-sama memiliki variabel x berpangkat 1.', hint: 'Perhatikan huruf variabel dan pangkatnya.' },
+        { id: 'm2', prompt: '4x dan 4', ans: 'tak-sejenis', exp: '4x memiliki variabel x, sedangkan 4 adalah konstanta.', hint: 'Apakah angka 4 di kanan memuat huruf x?' },
+        { id: 'm3', prompt: '3x dan 3y', ans: 'tak-sejenis', exp: 'Variabel berbeda (x dan y), tidak dapat digabung langsung.', hint: 'Bandingkan jenis huruf variabelnya.' },
+        { id: 'm4', prompt: '2x² dan 7x²', ans: 'sejenis', exp: 'Variabel dan pangkatnya sama persis (x²).', hint: 'Cek huruf dan pangkat keduanya.' }
+      ],
+      evalQuestions: [
+        {
+          id: 'q1', type: 'mcq', tp: 'TP 1',
+          q: 'Pada bentuk aljabar 6x - 4y + 9, koefisien y dan konstantanya berturut-turut adalah...',
+          opts: ['4 dan 9', '-4 dan 9', '6 dan -4', '-4y dan 9'],
+          ans: '-4 dan 9',
+          exp: 'Tanda kurang ikut menjadi tanda negatif koefisien y (-4), sedangkan konstanta adalah 9.'
+        },
+        {
+          id: 'q2', type: 'mcq', tp: 'TP 2',
+          q: 'Pak Slamet membawa 3x + 5 kg, lalu ditambah 2x - 1 kg. Bentuk paling sederhananya adalah...',
+          opts: ['9x kg', '5x + 6 kg', '5x + 4 kg', '6x + 4 kg'],
+          ans: '5x + 4 kg',
+          exp: 'Gabungkan suku sejenis: (3x + 2x) + (5 - 1) = 5x + 4 kg.'
+        },
+        {
+          id: 'q3', type: 'mcq', tp: 'TP 2',
+          q: 'Bentuk aljabar yang EKUIVALEN dengan 3(2x + 4) adalah...',
+          opts: ['6x + 4', '5x + 7', '6x + 12', '2x + 12'],
+          ans: '6x + 12',
+          exp: 'Sifat distributif: 3 × 2x + 3 × 4 = 6x + 12.'
+        },
+        {
+          id: 'q4', type: 'short', tp: 'TP 2',
+          q: 'Sederhanakan bentuk 2(x + 3) + 2x - 1 (contoh format: 4x+5):',
+          ans: '4x+5',
+          exp: '2(x + 3) + 2x - 1 = 2x + 6 + 2x - 1 = 4x + 5.'
+        },
+        {
+          id: 'q5', type: 'mcq', tp: 'TP 3',
+          q: 'Jika berat 1 keranjang kopi x = 8 kg dan 1 karung kentang y = 10 kg, total muatan 4x + 2y + 5 adalah...',
+          opts: ['47 kg', '52 kg', '57 kg', '61 kg'],
+          ans: '57 kg',
+          exp: '4(8) + 2(10) + 5 = 32 + 20 + 5 = 57 kg.'
+        }
+      ],
+      references: [
+        'Kemendikbudristek. Matematika untuk SMP/MTs Kelas VII (Kurikulum Merdeka, Fase D).',
+        'Kemendikbudristek. Panduan Pembelajaran dan Asesmen Fase D — Aljabar.'
+      ]
+    };
+
+    const STORAGE_KEY = 'smpn2panti_aljabar_standalone_v2';
+    let currentStep = 0;
+    let muted = false;
+    let simA = CONFIG.simulation.aDefault;
+    let simX = CONFIG.simulation.xDefault;
+    let simC = CONFIG.simulation.cDefault;
+    let labMode = 'load';
+    let equivMode = 'correct';
+    let distK = 2;
+    let distC = 3;
+
+    function defaultState() {
+      return {
+        studentName: '',
+        studentClass: CONFIG.classes[0],
+        studentAbsen: '',
+        dateStr: new Date().toLocaleDateString('id-ID', { day: '2-digit', month: 'long', year: 'numeric' }),
+        m1Question: '',
+        m1Hypothesis: '',
+        m2Matches: {},
+        m2Summary: '',
+        m3VarBebas: '',
+        m3VarTerikat: '',
+        m3VarKontrol: '',
+        m3Obs: '',
+        labRecords: [],
+        m4Calc: '',
+        m4Pattern: '',
+        m5Model: '',
+        m5Pred: '',
+        m5Reason: '',
+        m6Check: '',
+        m6Daily: '',
+        m6Reflect: '',
+        m7Answers: {},
+        m7Checked: false,
+        m7Score: 0,
+        completed: [],
+        points: 0
+      };
+    }
+
+    let state = (function load() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? Object.assign(defaultState(), JSON.parse(raw)) : defaultState();
+      } catch (e) {
+        return defaultState();
+      }
+    })();
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    function beep(freq) {
+      if (muted) return;
+      try {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!Ctx) return;
+        const ctx = new Ctx();
+        const osc = ctx.createOscillator();
+        const g = ctx.createGain();
+        osc.frequency.value = freq;
+        g.gain.setValueAtTime(0.06, ctx.currentTime);
+        g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.16);
+        osc.connect(g); g.connect(ctx.destination);
+        osc.start(); osc.stop(ctx.currentTime + 0.16);
+      } catch (e) {}
+    }
+
+    function setFontScale(val) {
+      document.documentElement.style.setProperty('--font-scale', String(val));
+    }
+
+    function toggleMute() {
+      muted = !muted;
+      document.getElementById('muteBtn').textContent = muted ? 'Suara Bisu' : 'Suara Aktif';
+    }
+
+    function openModal(id) { document.getElementById(id).classList.add('open'); }
+    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+    function confirmReset() {
+      try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+      state = defaultState();
+      currentStep = 0;
+      closeModal('resetModal');
+      render();
+    }
+
+    function maxUnlocked() {
+      if (!state.completed.length) return 0;
+      return Math.min(8, Math.max.apply(null, state.completed) + 1);
+    }
+
+    function jumpToStep(step) {
+      if (step <= maxUnlocked() || state.completed.includes(step)) {
+        currentStep = step;
+        hideErr();
+        render();
+      }
+    }
+
+    function showErr(msg) {
+      const el = document.getElementById('validationAlert');
+      el.textContent = msg;
+      el.style.display = 'block';
+    }
+
+    function hideErr() {
+      document.getElementById('validationAlert').style.display = 'none';
+    }
+
+    function esc(str) {
+      return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function render() {
+      const m = CONFIG.missions[currentStep];
+      document.getElementById('metaInfoLine').textContent =
+        `${CONFIG.schoolName} · ${CONFIG.gradePhase} · ${CONFIG.topic} · ${state.points} poin`;
+      document.getElementById('footerSchool').textContent = `${CONFIG.schoolName} · ${CONFIG.topic}`;
+      document.getElementById('missionKicker').textContent = `${CONFIG.mascotName} · ${m.tp} · Lencana: ${m.badge}`;
+      document.getElementById('missionTitle').textContent = m.title;
+      document.getElementById('missionTip').textContent = m.tip;
+
+      // Stepper
+      const maxU = maxUnlocked();
+      const stepper = document.getElementById('stepperContainer');
+      stepper.innerHTML = CONFIG.missions.map(item => {
+        const active = item.id === currentStep ? 'active' : '';
+        const done = state.completed.includes(item.id) ? 'done' : '';
+        const locked = item.id > maxU && !state.completed.includes(item.id);
+        return `<button type="button" class="step-btn ${active} ${done}" ${locked ? 'disabled' : ''} onclick="jumpToStep(${item.id})">${item.id}. ${esc(item.shortTitle)}</button>`;
+      }).join('');
+
+      // Map modal list
+      document.getElementById('mapList').innerHTML = CONFIG.missions.map(item => {
+        const locked = item.id > maxU && !state.completed.includes(item.id);
+        return `<button type="button" class="btn" style="justify-content:space-between; width:100%;" ${locked ? 'disabled' : ''} onclick="jumpToStep(${item.id}); closeModal('mapModal')"><span>${esc(item.title)}</span><span>${state.completed.includes(item.id) ? 'Selesai' : locked ? 'Terkunci' : 'Buka'}</span></button>`;
+      }).join('');
+
+      document.getElementById('refsList').innerHTML = CONFIG.references.map(r => `<li>${esc(r)}</li>`).join('');
+
+      const prevBtn = document.getElementById('prevBtn');
+      const nextBtn = document.getElementById('nextBtn');
+      prevBtn.disabled = currentStep === 0;
+      nextBtn.style.display = currentStep === 8 ? 'none' : 'inline-flex';
+      nextBtn.textContent = currentStep === 7 ? 'Selesai & Buka Rekap PDF' : 'Simpan & Lanjut Misi';
+
+      renderStageBody();
+      saveState();
+    }
+
+    function renderStageBody() {
+      const root = document.getElementById('stageContent');
+      if (currentStep === 0) {
+        root.innerHTML = `
+          <div class="grid-2">
+            <div class="card">
+              <h2 style="margin-top:0;">Selamat Datang di Lereng Argopuro</h2>
+              <p style="font-size:0.9rem; color:var(--text-muted);">Kamu akan memecahkan masalah panen kopi dan kentang warga Panti dengan Bentuk Aljabar dan Lab Maya.</p>
+              <div class="soft-box" style="margin:12px 0;">
+                <strong style="font-size:0.85rem;">Tujuan Pembelajaran:</strong>
+                <ul style="font-size:0.84rem; margin:6px 0 0; padding-left:18px;">
+                  ${CONFIG.learningObjectives.map(t => `<li>${esc(t)}</li>`).join('')}
+                </ul>
+              </div>
+              <div class="grid-half">
+                <div><label for="sName">Nama Lengkap Siswa *</label><input id="sName" type="text" value="${esc(state.studentName)}" oninput="state.studentName=this.value; saveState();" placeholder="Contoh: Ahmad Maulana"></div>
+                <div><label for="sClass">Kelas *</label><select id="sClass" onchange="state.studentClass=this.value; saveState();">${CONFIG.classes.map(c => `<option value="${c}" ${state.studentClass===c?'selected':''}>${c}</option>`).join('')}</select></div>
+                <div><label for="sAbsen">Nomor Absen *</label><input id="sAbsen" type="number" min="1" max="45" value="${esc(state.studentAbsen)}" oninput="state.studentAbsen=this.value; saveState();" placeholder="Contoh: 14"></div>
+                <div><label for="sDate">Tanggal</label><input id="sDate" type="text" value="${esc(state.dateStr)}" readonly style="background:var(--surface-soft);"></div>
+              </div>
+            </div>
+            <div class="card">
+              <svg viewBox="0 0 360 190" style="width:100%; border-radius:8px; border:1px solid var(--border); background:#dcebe0;" aria-label="Ilustrasi Lereng Argopuro">
+                <path d="M0 150 L90 65 L165 120 L240 50 L360 120 L360 190 L0 190 Z" fill="#5d876b" />
+                <path d="M0 165 Q120 140 240 162 T360 150 L360 190 L0 190 Z" fill="#1e422c" />
+                <rect x="95" y="128" width="32" height="24" rx="4" fill="#b45309" />
+                <text x="111" y="144" text-anchor="middle" fill="#fff" font-size="10" font-family="monospace">x kg</text>
+                <rect x="135" y="128" width="32" height="24" rx="4" fill="#b45309" />
+                <text x="151" y="144" text-anchor="middle" fill="#fff" font-size="10" font-family="monospace">x kg</text>
+                <circle cx="195" cy="140" r="14" fill="#0369a1" />
+                <text x="195" y="144" text-anchor="middle" fill="#fff" font-size="10" font-family="monospace">+3</text>
+                <text x="180" y="178" text-anchor="middle" fill="#ffffff" font-size="12" font-family="monospace">Model Muatan = 2x + 3 (kg)</text>
+              </svg>
+              <p style="font-size:0.82rem; color:var(--text-muted); margin-bottom:0;">Konteks lokal: Perkebunan kopi &amp; pasar lereng pegunungan Panti (Jawa &amp; Madura).</p>
+            </div>
+          </div>`;
+      } else if (currentStep === 1) {
+        root.innerHTML = `
+          <div class="card">
+            <h2 style="margin-top:0;">Fenomena Pagi di Pasar Lereng Panti</h2>
+            <p style="font-size:0.92rem;">Pak Slamet membawa <strong>2 keranjang kopi penuh</strong> (masing-masing beratnya sama, disebut <span class="font-math">x kg</span>) ditambah <strong>3 kg biji kopi lepas</strong>. Apakah totalnya sama dengan <span class="font-math">5x kg</span>?</p>
+            <div class="grid-half" style="margin-top:14px;">
+              <div>
+                <label for="m1Q">1. Tuliskan pertanyaan penyelidikanmu sendiri *</label>
+                <textarea id="m1Q" rows="3" oninput="state.m1Question=this.value; saveState();" placeholder="Mengapa 2x + 3 tidak sama dengan 5x?">${esc(state.m1Question)}</textarea>
+              </div>
+              <div>
+                <label for="m1H">2. Dugaan Awal (Hipotesis) kamu *</label>
+                <textarea id="m1H" rows="3" oninput="state.m1Hypothesis=this.value; saveState();" placeholder="Menurutku 2x + 3 tidak bisa langsung jadi 5x karena...">${esc(state.m1Hypothesis)}</textarea>
+              </div>
+            </div>
+          </div>`;
+      } else if (currentStep === 2) {
+        root.innerHTML = `
+          <div class="card">
+            <h2 style="margin-top:0;">A. Unsur Bentuk Aljabar &amp; Sifat Distributif</h2>
+            <p style="font-size:0.88rem; color:var(--text-muted);">Contoh <span class="font-math"><strong>4x - 3y + 5</strong></span>: <strong>Variabel</strong> (x, y), <strong>Koefisien</strong> (4 dan -3), <strong>Konstanta</strong> (5), <strong>Suku Sejenis</strong> (huruf &amp; pangkat sama).</p>
+            <div class="grid-half" style="margin-bottom:12px;">
+              <div class="soft-box">
+                <label for="dk">Paket k: <span id="dkVal">${distK}</span></label>
+                <input id="dk" type="range" min="1" max="4" value="${distK}" oninput="distK=Number(this.value); renderStageBody();" style="width:100%;">
+              </div>
+              <div class="soft-box">
+                <label for="dc">Biji lepas c: <span id="dcVal">${distC}</span> kg</label>
+                <input id="dc" type="range" min="1" max="6" value="${distC}" oninput="distC=Number(this.value); renderStageBody();" style="width:100%;">
+              </div>
+            </div>
+            <div class="soft-box">
+              <strong class="font-math">${distK}(x + ${distC}) = ${distK}x + ${distK * distC}</strong>
+              <p style="font-size:0.82rem; margin:4px 0 0;">Setiap paket berisi x ditambah ${distC} kg. Jika ada ${distK} paket, maka ada ${distK}x dan ${distK}×${distC} = ${distK * distC} kg lepas.</p>
+            </div>
+          </div>
+          <div class="card">
+            <h3 style="margin-top:0;">B. Pilah Pasangan Suku Sejenis</h3>
+            ${CONFIG.matchingItems.map(item => {
+              const chosen = state.m2Matches[item.id];
+              return `<div class="soft-box" style="margin-bottom:10px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px;">
+                <div><strong class="font-math">${esc(item.prompt)}</strong><div id="fb-${item.id}" style="font-size:0.78rem; color:var(--primary);">${chosen ? esc(item.exp) : ''}</div></div>
+                <div style="display:flex; gap:6px;">
+                  <button type="button" class="btn btn-sm ${chosen==='sejenis'?'btn-primary':''}" onclick="pickMatch('${item.id}','sejenis')">Suku Sejenis</button>
+                  <button type="button" class="btn btn-sm ${chosen==='tak-sejenis'?'btn-primary':''}" onclick="pickMatch('${item.id}','tak-sejenis')">Tak Sejenis</button>
+                </div>
+              </div>`;
+            }).join('')}
+            <label for="m2S">Ringkasanmu: Kapan dua suku boleh dijumlahkan? *</label>
+            <textarea id="m2S" rows="2" oninput="state.m2Summary=this.value; saveState();">${esc(state.m2Summary)}</textarea>
+          </div>`;
+      } else if (currentStep === 3) {
+        const total = simA * simX + simC;
+        const eqLeft = simA * (simX + simC);
+        const eqRight = equivMode === 'correct' ? (simA * simX + simA * simC) : (simA * simX + simC);
+        const diff = labMode === 'load' ? (total - CONFIG.simulation.maxSafeLoadKg) : (eqLeft - eqRight);
+        const tilt = Math.max(-12, Math.min(12, -diff * 0.45));
+        root.innerHTML = `
+          <div class="grid-2">
+            <div class="card">
+              <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px; margin-bottom:10px;">
+                <div>
+                  <button type="button" class="btn btn-sm ${labMode==='load'?'btn-primary':''}" onclick="labMode='load'; renderStageBody();">1. Timbangan Muatan</button>
+                  <button type="button" class="btn btn-sm ${labMode==='equiv'?'btn-primary':''}" onclick="labMode='equiv'; renderStageBody();">2. Uji Ekuivalensi</button>
+                </div>
+                <strong style="font-size:0.8rem; color:${diff===0|| (labMode==='load'&&total<=60)?'var(--primary)':'var(--accent-amber)'};">
+                  ${labMode==='load' ? (total<=60 ? 'AMAN (<= 60 kg)' : 'MELEBIHI BATAS') : (diff===0 ? 'SEIMBANG / EKUIVALEN' : 'TIDAK SEIMBANG')}
+                </strong>
+              </div>
+              ${labMode==='equiv' ? `<div class="soft-box" style="margin-bottom:10px; display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <span style="font-size:0.8rem;">Bandingkan <strong class="font-math">${simA}(x + ${simC})</strong> dengan:</span>
+                <button type="button" class="btn btn-sm ${equivMode==='correct'?'btn-primary':''}" onclick="equivMode='correct'; renderStageBody();">${simA}x + ${simA*simC}</button>
+                <button type="button" class="btn btn-sm ${equivMode==='misconception'?'btn-primary':''}" onclick="equivMode='misconception'; renderStageBody();">${simA}x + ${simC}</button>
+              </div>` : ''}
+              <svg viewBox="0 0 520 220" style="width:100%; background:#f7faf7; border:1px solid var(--border); border-radius:8px;" aria-label="Neraca Aljabar">
+                <rect x="215" y="192" width="90" height="12" rx="4" fill="#374151" />
+                <rect x="253" y="76" width="14" height="118" fill="#4b5563" />
+                <g transform="translate(260,76) rotate(${tilt})">
+                  <rect x="-180" y="-4" width="360" height="8" rx="4" fill="#1f2937" />
+                  <rect x="-210" y="56" width="110" height="8" rx="3" fill="#374151" />
+                  <rect x="100" y="56" width="110" height="8" rx="3" fill="#374151" />
+                  <text x="-155" y="45" text-anchor="middle" font-size="13" font-family="monospace" font-weight="bold" fill="#143628">${labMode==='load' ? `${simA}x+${simC}=${total}kg` : `${simA}(x+${simC})=${eqLeft}`}</text>
+                  <text x="155" y="45" text-anchor="middle" font-size="13" font-family="monospace" font-weight="bold" fill="#0369a1">${labMode==='load' ? `Batas=60kg` : `${simA}x+${equivMode==='correct'?simA*simC:simC}=${eqRight}`}</text>
+                </g>
+              </svg>
+              <div class="soft-box" style="margin-top:10px; font-size:0.78rem;">
+                <strong>Asumsi Simulasi:</strong> ${CONFIG.simulation.assumptions.join(' ')}
+              </div>
+            </div>
+            <div class="card">
+              <h3 style="margin-top:0;">Kontrol Variabel</h3>
+              <p class="font-math" style="font-weight:700; color:var(--primary);">T = ${simA}(${simX}) + ${simC} = ${total} kg</p>
+              <label>Berat per Keranjang x: <span class="font-math">${simX} kg</span></label>
+              <input type="range" min="${CONFIG.simulation.xMin}" max="${CONFIG.simulation.xMax}" value="${simX}" oninput="simX=Number(this.value); renderStageBody();" style="width:100%; margin-bottom:10px;">
+              <label>Jumlah Keranjang a: <span class="font-math">${simA} keranjang</span></label>
+              <input type="range" min="${CONFIG.simulation.aMin}" max="${CONFIG.simulation.aMax}" value="${simA}" oninput="simA=Number(this.value); renderStageBody();" style="width:100%; margin-bottom:10px;">
+              <label>Biji Lepas c: <span class="font-math">${simC} kg</span></label>
+              <input type="range" min="${CONFIG.simulation.cMin}" max="${CONFIG.simulation.cMax}" value="${simC}" oninput="simC=Number(this.value); renderStageBody();" style="width:100%; margin-bottom:12px;">
+              <button type="button" class="btn btn-primary" style="width:100%;" onclick="recordLab()">Rekam Data (${state.labRecords.length}/3 min.)</button>
+            </div>
+          </div>
+          <div class="card">
+            <h3 style="margin-top:0;">Tabel Data Simulasi</h3>
+            <div style="overflow-x:auto;">
+              <table>
+                <thead><tr><th>No</th><th>a (keranjang)</th><th>x (kg)</th><th>c (kg)</th><th>Total T (kg)</th><th>Status</th></tr></thead>
+                <tbody>
+                  ${state.labRecords.length ? state.labRecords.map((r, i) => `<tr><td>${i+1}</td><td>${r.a}</td><td>${r.x} kg</td><td>${r.c} kg</td><td><strong>${r.total} kg</strong></td><td>${esc(r.note)}</td></tr>`).join('') : '<tr><td colspan="6">Belum ada data simulasi terekam.</td></tr>'}
+                </tbody>
+              </table>
+            </div>
+            <div class="grid-3" style="margin-top:14px;">
+              <div><label for="vb">Variabel Bebas *</label><input id="vb" type="text" value="${esc(state.m3VarBebas)}" oninput="state.m3VarBebas=this.value; saveState();"></div>
+              <div><label for="vt">Variabel Terikat *</label><input id="vt" type="text" value="${esc(state.m3VarTerikat)}" oninput="state.m3VarTerikat=this.value; saveState();"></div>
+              <div><label for="vk">Variabel Kontrol *</label><input id="vk" type="text" value="${esc(state.m3VarKontrol)}" oninput="state.m3VarKontrol=this.value; saveState();"></div>
+            </div>
+            <div style="margin-top:12px;">
+              <label for="m3o">Catatan Pengamatan Lab Maya *</label>
+              <textarea id="m3o" rows="2" oninput="state.m3Obs=this.value; saveState();">${esc(state.m3Obs)}</textarea>
+            </div>
+          </div>`;
+      } else if (currentStep === 4) {
+        root.innerHTML = `
+          <div class="grid-2">
+            <div class="card">
+              <h3 style="margin-top:0;">Grafik Linear Data Simulasi (T = ${simA}x + ${simC})</h3>
+              <canvas id="simChart" width="600" height="320" style="width:100%; height:auto; border:1px solid var(--border); border-radius:8px; background:#fff;"></canvas>
+            </div>
+            <div class="card">
+              <h3 style="margin-top:0;">Olah Data</h3>
+              <label for="m4c">Jika T = 4x + 5 dan x = 9 kg, berapakah T (kg)? *</label>
+              <input id="m4c" type="text" value="${esc(state.m4Calc)}" oninput="state.m4Calc=this.value; saveState();" placeholder="Contoh: 41 kg" style="margin-bottom:12px;">
+              <label for="m4p">Interpretasi Pola: Apa pengaruh bertambahnya koefisien a terhadap garis grafik? *</label>
+              <textarea id="m4p" rows="4" oninput="state.m4Pattern=this.value; saveState();">${esc(state.m4Pattern)}</textarea>
+            </div>
+          </div>`;
+        drawChartCanvas('simChart');
+      } else if (currentStep === 5) {
+        root.innerHTML = `
+          <div class="card">
+            <h2 style="margin-top:0;">Rancang Paket Angkut Jalur Terjal (Maks. 60 kg)</h2>
+            <p style="font-size:0.9rem;">Susunan muatan: 2 paket masing-masing berisi <span class="font-math">(x + 4) kg</span>, ditambah <span class="font-math">1 keranjang (x)</span>, lalu dikurangi <span class="font-math">2 kg</span> untuk sampel. Ekspresi awal: <strong class="font-math">2(x + 4) + x - 2</strong>.</p>
+            <div class="grid-half">
+              <div><label for="m5m">Bentuk aljabar paling sederhana *</label><input id="m5m" type="text" value="${esc(state.m5Model)}" oninput="state.m5Model=this.value; saveState();" placeholder="Contoh: 3x + 6"></div>
+              <div><label for="m5p">Prediksi total muatan jika x = 12 kg *</label><input id="m5p" type="text" value="${esc(state.m5Pred)}" oninput="state.m5Pred=this.value; saveState();" placeholder="Contoh: 42 kg (Aman)"></div>
+            </div>
+            <div style="margin-top:12px;"><label for="m5r">Alasan &amp; saran batas x aman *</label><textarea id="m5r" rows="3" oninput="state.m5Reason=this.value; saveState();">${esc(state.m5Reason)}</textarea></div>
+          </div>`;
+      } else if (currentStep === 6) {
+        root.innerHTML = `
+          <div class="card">
+            <div class="soft-box" style="margin-bottom:14px;"><strong>Dugaan Awalmu (Misi 1):</strong> "${esc(state.m1Hypothesis || '-')}"</div>
+            <label for="m6c">1. Kesimpulan terhadap dugaan awal *</label>
+            <textarea id="m6c" rows="2" oninput="state.m6Check=this.value; saveState();" style="margin-bottom:12px;">${esc(state.m6Check)}</textarea>
+            <label for="m6d">2. Kaitan Bentuk Aljabar dalam kehidupan sehari-hari di Panti *</label>
+            <textarea id="m6d" rows="2" oninput="state.m6Daily=this.value; saveState();" style="margin-bottom:12px;">${esc(state.m6Daily)}</textarea>
+            <label for="m6r">3. Refleksi diri pemahamanmu *</label>
+            <textarea id="m6r" rows="2" oninput="state.m6Reflect=this.value; saveState();">${esc(state.m6Reflect)}</textarea>
+          </div>`;
+      } else if (currentStep === 7) {
+        root.innerHTML = CONFIG.evalQuestions.map((q, idx) => {
+          const val = state.m7Answers[q.id] || '';
+          const ok = q.type === 'mcq' ? val === q.ans : val.replace(/\s+/g,'').toLowerCase() === q.ans;
+          return `<div class="card">
+            <div style="font-size:0.78rem; font-weight:700; color:var(--primary); margin-bottom:4px;">Soal ${idx+1} · ${q.tp}</div>
+            <p style="margin-top:0; font-weight:600;">${esc(q.q)}</p>
+            ${q.type === 'mcq' ? `<div class="grid-half">${q.opts.map(o => `<button type="button" class="btn ${val===o?'btn-primary':''}" style="justify-content:flex-start;" onclick="pickEval('${q.id}','${esc(o)}')">${esc(o)}</button>`).join('')}</div>`
+            : `<input type="text" value="${esc(val)}" oninput="state.m7Answers['${q.id}']=this.value; saveState();" placeholder="Ketik jawaban (mis. 4x+5)" style="max-width:260px;">`}
+            ${state.m7Checked ? `<div class="soft-box" style="margin-top:10px; font-size:0.82rem; border-color:${ok?'#86efac':'#fcd34d'};"><strong>${ok?'BENAR':'Kunci: '+esc(q.ans)}</strong> — ${esc(q.exp)}</div>` : ''}
+          </div>`;
+        }).join('') + `<div class="card" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+          <strong>${state.m7Checked ? 'Skor Evaluasi: ' + state.m7Score + ' / 100' : 'Periksa semua jawaban evaluasi:'}</strong>
+          <button type="button" class="btn btn-primary" onclick="gradeEval()">Periksa Jawaban Evaluasi</button>
+        </div>`;
+      } else if (currentStep === 8) {
+        const ready = state.studentName.trim().length >= 2 && state.labRecords.length >= 3 && state.m7Checked;
+        root.innerHTML = `
+          <div class="card">
+            <h2 style="margin-top:0;">Rekap Ekspedisi: ${esc(state.studentName || 'Siswa')} (${esc(state.studentClass)} · Absen ${esc(state.studentAbsen || '-')})</h2>
+            <p>Skor Evaluasi: <strong>${state.m7Score}/100</strong> · Total Poin: <strong>${state.points}</strong> · Lencana: <strong>${state.completed.length}/9</strong></p>
+            <button type="button" class="btn btn-primary" ${ready ? '' : 'disabled'} onclick="exportPdf()">Unduh LKPD PDF</button>
+            ${ready ? '' : '<p style="font-size:0.82rem; color:var(--accent-amber);">Lengkapi Nama, minimal 3 Data Simulasi, dan Evaluasi Misi 7 agar tombol unduh aktif.</p>'}
+            <div style="margin-top:16px;"><canvas id="pdfChart" width="600" height="320" style="width:100%; max-width:600px; height:auto; border:1px solid var(--border); border-radius:8px; background:#fff;"></canvas></div>
+          </div>`;
+        drawChartCanvas('pdfChart');
+      }
+    }
+
+    function drawChartCanvas(canvasId) {
+      const canvas = document.getElementById(canvasId);
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const w = canvas.width, h = canvas.height;
+      ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, w, h);
+      const pl = 54, pr = 20, pt = 24, pb = 44;
+      const pw = w - pl - pr, ph = h - pt - pb;
+      const tx = x => pl + (x / 16) * pw;
+      const ty = y => pt + ph - (Math.min(100, y) / 100) * ph;
+
+      ctx.strokeStyle = '#e5ece7'; ctx.lineWidth = 1;
+      for (let y = 0; y <= 100; y += 20) {
+        ctx.beginPath(); ctx.moveTo(pl, ty(y)); ctx.lineTo(w - pr, ty(y)); ctx.stroke();
+        ctx.fillStyle = '#4b6153'; ctx.font = '11px monospace'; ctx.textAlign = 'right';
+        ctx.fillText(String(y), pl - 6, ty(y) + 4);
+      }
+      for (let x = 0; x <= 16; x += 2) {
+        ctx.beginPath(); ctx.moveTo(tx(x), pt); ctx.lineTo(tx(x), pt + ph); ctx.stroke();
+        ctx.fillStyle = '#4b6153'; ctx.font = '11px monospace'; ctx.textAlign = 'center';
+        ctx.fillText(String(x), tx(x), pt + ph + 16);
+      }
+      ctx.strokeStyle = '#15803d'; ctx.lineWidth = 2.5;
+      ctx.beginPath(); ctx.moveTo(tx(2), ty(simA * 2 + simC)); ctx.lineTo(tx(15), ty(simA * 15 + simC)); ctx.stroke();
+      ctx.strokeStyle = '#143628'; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.moveTo(pl, pt); ctx.lineTo(pl, pt + ph); ctx.lineTo(w - pr, pt + ph); ctx.stroke();
+      ctx.fillStyle = '#14241b'; ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText('Berat per Keranjang x (kg) — Data Simulasi', pl + pw / 2, h - 8);
+
+      state.labRecords.forEach((r, idx) => {
+        ctx.fillStyle = '#0369a1';
+        ctx.beginPath(); ctx.arc(tx(r.x), ty(r.total), 5.5, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#0c4a6e'; ctx.font = 'bold 10px monospace'; ctx.textAlign = 'left';
+        ctx.fillText(`#${idx+1}(${r.x},${r.total})`, tx(r.x) + 7, ty(r.total) - 4);
+      });
+    }
+
+    function pickMatch(id, choice) {
+      const item = CONFIG.matchingItems.find(i => i.id === id);
+      if (!item) return;
+      if (item.ans === choice) {
+        beep(660);
+        if (!state.m2Matches[id]) state.points += 10;
+        state.m2Matches[id] = choice;
+        renderStageBody();
+      } else {
+        beep(260);
+        document.getElementById('fb-' + id).textContent = 'Belum tepat. Petunjuk: ' + item.hint;
+      }
+    }
+
+    function recordLab() {
+      const total = simA * simX + simC;
+      state.labRecords.push({
+        a: simA, x: simX, c: simC, total: total,
+        note: total > CONFIG.simulation.maxSafeLoadKg ? 'Melebihi 60 kg' : 'Aman'
+      });
+      state.points += 10;
+      beep(587);
+      saveState();
+      renderStageBody();
+    }
+
+    function pickEval(qid, val) {
+      state.m7Answers[qid] = val;
+      renderStageBody();
+    }
+
+    function gradeEval() {
+      let c = 0;
+      CONFIG.evalQuestions.forEach(q => {
+        const a = (state.m7Answers[q.id] || '').trim();
+        if (q.type === 'mcq' ? a === q.ans : a.replace(/\s+/g, '').toLowerCase() === q.ans) c++;
+      });
+      state.m7Score = Math.round((c / CONFIG.evalQuestions.length) * 100);
+      state.m7Checked = true;
+      beep(784);
+      saveState();
+      renderStageBody();
+    }
+
+    function validateCurrent() {
+      if (currentStep === 0 && (state.studentName.trim().length < 2 || !state.studentAbsen)) return 'Isi Nama Lengkap dan Nomor Absen terlebih dahulu.';
+      if (currentStep === 1 && (state.m1Question.trim().length < 6 || state.m1Hypothesis.trim().length < 6)) return 'Isi pertanyaan dan dugaan awal sebelum melanjutkan.';
+      if (currentStep === 2 && (Object.keys(state.m2Matches).length < 3 || state.m2Summary.trim().length < 5)) return 'Selesaikan minimal 3 pasangan suku dan isi ringkasan.';
+      if (currentStep === 3 && (state.labRecords.length < 3 || !state.m3VarBebas.trim() || !state.m3VarTerikat.trim() || !state.m3VarKontrol.trim() || !state.m3Obs.trim())) return 'Rekam minimal 3 data simulasi dan lengkapi identifikasi variabel serta catatan.';
+      if (currentStep === 4 && (!state.m4Calc.trim() || !state.m4Pattern.trim())) return 'Isi perhitungan substitusi dan interpretasi pola grafik.';
+      if (currentStep === 5 && (!state.m5Model.trim() || !state.m5Pred.trim() || !state.m5Reason.trim())) return 'Lengkapi model aljabar, prediksi, dan alasan rancangan.';
+      if (currentStep === 6 && (!state.m6Check.trim() || !state.m6Daily.trim() || !state.m6Reflect.trim())) return 'Lengkapi kesimpulan, kaitan sehari-hari, dan refleksi.';
+      if (currentStep === 7 && !state.m7Checked) return 'Periksa jawaban evaluasi terlebih dahulu.';
+      return null;
+    }
+
+    function nextStep() {
+      const err = validateCurrent();
+      if (err) { beep(250); showErr(err); return; }
+      hideErr();
+      if (!state.completed.includes(currentStep)) {
+        state.completed.push(currentStep);
+        state.points += 25;
+      }
+      if (currentStep === 7 && !state.completed.includes(8)) state.completed.push(8);
+      currentStep = Math.min(8, currentStep + 1);
+      beep(740);
+      render();
+    }
+
+    function prevStep() {
+      hideErr();
+      currentStep = Math.max(0, currentStep - 1);
+      render();
+    }
+
+    function handleHeaderPdf() {
+      if (currentStep === 8 && state.studentName && state.labRecords.length >= 3 && state.m7Checked) {
+        exportPdf();
+      } else {
+        jumpToStep(state.completed.includes(7) ? 8 : currentStep);
+      }
+    }
+
+    function exportPdf() {
+      if (!window.jspdf) { showErr('Library PDF belum termuat (periksa koneksi internet awal).'); return; }
+      const { jsPDF } = window.jspdf;
+      const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+      let y = 16;
+      doc.setFont('helvetica', 'bold'); doc.setFontSize(13);
+      doc.text(`LKPD DIGITAL: ${CONFIG.topic.toUpperCase()} — ${CONFIG.schoolName}`, 14, y); y += 7;
+      doc.setFont('helvetica', 'normal'); doc.setFontSize(9.5);
+      doc.text(`Nama: ${state.studentName} | Kelas: ${state.studentClass} | Absen: ${state.studentAbsen} | Tanggal: ${state.dateStr}`, 14, y); y += 6;
+      doc.text(`Skor Evaluasi: ${state.m7Score}/100 | Total Poin: ${state.points} | Tanggal Cetak: ${new Date().toLocaleDateString('id-ID')}`, 14, y); y += 8;
+
+      const rows = [
+        ['Misi 1 Pertanyaan', state.m1Question],
+        ['Misi 1 Dugaan Awal', state.m1Hypothesis],
+        ['Misi 2 Ringkasan', state.m2Summary],
+        ['Misi 3 Variabel (Bebas/Terikat/Kontrol)', `${state.m3VarBebas} / ${state.m3VarTerikat} / ${state.m3VarKontrol}`],
+        ['Misi 3 Catatan Lab', state.m3Obs],
+        ['Misi 4 Hitung & Pola', `${state.m4Calc} — ${state.m4Pattern}`],
+        ['Misi 5 Model & Prediksi', `${state.m5Model} | ${state.m5Pred} | ${state.m5Reason}`],
+        ['Misi 6 Simpulan & Refleksi', `${state.m6Check} | ${state.m6Daily} | ${state.m6Reflect}`]
+      ];
+      doc.autoTable({ startY: y, head: [['Tahap', 'Isian Siswa']], body: rows, styles: { fontSize: 8.5 }, headStyles: { fillColor: [22, 101, 52] } });
+      y = doc.lastAutoTable.finalY + 6;
+
+      doc.setFont('helvetica', 'italic'); doc.setFontSize(8.5);
+      doc.text('Tabel Data Lab Maya (Data Simulasi T = a*x + c):', 14, y); y += 3;
+      doc.autoTable({
+        startY: y,
+        head: [['No', 'Keranjang (a)', 'Isi x (kg)', 'Lepas c (kg)', 'Total T (kg)', 'Status']],
+        body: state.labRecords.map((r, i) => [i+1, r.a, r.x, r.c, r.total, r.note]),
+        styles: { fontSize: 8.5 },
+        headStyles: { fillColor: [21, 128, 61] }
+      });
+      y = doc.lastAutoTable.finalY + 6;
+
+      const canvas = document.getElementById('pdfChart');
+      if (canvas) {
+        if (y > 210) { doc.addPage(); y = 16; }
+        doc.addImage(canvas.toDataURL('image/png'), 'PNG', 14, y, 180, 78);
+      }
+      const safe = (state.studentName || 'Siswa').replace(/[^a-zA-Z0-9_-]+/g, '_');
+      doc.save(`LKPD_Bentuk_Aljabar_${safe}.pdf`);
+    }
+
+    render();
+  </script>
+</body>
+</html>

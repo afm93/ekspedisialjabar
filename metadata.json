@@ -1,0 +1,8 @@
+{
+  "name": "Ekspedisi Aljabar Lereng Argopuro — SMP Negeri 2 Panti",
+  "description": "Media pembelajaran interaktif STEM dan Lab Maya Bentuk Aljabar untuk SMP Kelas 7 (Fase D) dengan konteks pegunungan SMP Negeri 2 Panti.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
